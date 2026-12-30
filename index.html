@@ -33,7 +33,13 @@ h1{color:var(--em);font-size:1.25em;margin:14px 0;line-height:1.75;font-weight:7
 #yesB{width:190px;margin:10px auto 0;background:linear-gradient(135deg,var(--em),var(--em2))}
 #noB{width:210px;background:linear-gradient(135deg,var(--br2),var(--br));position:absolute;bottom:15px;left:50%;transform:translateX(-50%);margin:0;font-size:.86em;padding:10px}
 .opt{background:#fff;color:var(--ink);border:1.5px solid #dbc7b1;text-align:right;padding:12px 16px;margin-top:9px;font-size:.95em;font-weight:400;box-shadow:none;border-radius:18px}
-.strip{background:linear-gradient(135deg,var(--em) 0%,#2c3a2c 55%,var(--br) 100%);color:var(--goldL);padding:9px 14px;border-radius:50px;border:1.5px solid var(--gold);font-size:.84em;font-weight:700;margin:10px 0 12px;display:flex;align-items:center;justify-content:center;gap:6px}
+.nyCard{background:linear-gradient(135deg,#0f4a3a,#2d1c12);color:#fff;border:1.5px solid var(--gold);border-radius:22px;padding:15px 16px;margin:12px 0;text-align:right;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.nyCard b{display:block;color:var(--goldL);font-size:1em;margin-bottom:4px}
+.nyCard p{margin:0;font-size:.88em;line-height:1.75;color:#f4f9f7}
+.songCard{background:linear-gradient(135deg,#fffaf3,#f2f8f5);border:1.5px solid var(--gold);border-right:6px solid var(--br2);border-radius:22px;padding:14px 16px;margin:12px 0;text-align:right}
+.songCard b{display:block;color:var(--em);font-size:.98em;margin-bottom:4px}
+.songCard p{margin:0 0 10px;font-size:.88em;color:#4a3222}
+.songLink{display:inline-block;background:var(--em);color:#fff;text-decoration:none;padding:7px 16px;border-radius:30px;font-size:.82em;font-weight:700;border:1px solid var(--gold)}
 .grid{display:flex;justify-content:space-around;margin:14px 0;gap:8px}
 .box{background:linear-gradient(170deg,var(--em) 0%,#2c3a2c 55%,var(--br) 100%);color:var(--goldL);padding:11px 4px;border-radius:18px;flex:1;border:1.5px solid var(--gold)}
 .box b{display:block;font-size:1.3em;color:#fff}.box small{font-size:.78em}
@@ -114,7 +120,25 @@ h1{color:var(--em);font-size:1.25em;margin:14px 0;line-height:1.75;font-weight:7
       <button type="button" class="backBtn" onclick="go('hub')">➔ القائمة الرئيسية</button><br>
       <span class="tag" dir="ltr">♾️ Our Little Corner • Mayar & Julia ♾️</span>
       <h1>أحلى قصة بحياتي بلّشت بـ 1/6/2025.. وكل ثانية مع بعض أحلى ✨❤️</h1>
-      <div class="strip" id="strip1">✨ من 1/6/2025 لليوم: 569 يوم مع بعض ♾️</div>
+
+      <div class="grid">
+        <div class="box"><b id="d1">0</b><small>يوم</small></div>
+        <div class="box"><b id="h1">0</b><small>ساعة</small></div>
+        <div class="box"><b id="m1">0</b><small>دقيقة</small></div>
+        <div class="box"><b id="s1c">0</b><small>ثانية</small></div>
+      </div>
+
+      <div class="nyCard">
+        <b>❄️✨ بداية سنة جديدة مع بعض • 2027 ✨❄️</b>
+        <p>سنة جديدة بتبلّش وانتي أحلى شي بحياتي.. وانشالله كل سنة تكون أحلى وأقرب النا أكتر من يلي قبلها ونكبر سوا 🫶🏻❤️</p>
+      </div>
+
+      <div class="songCard">
+        <b>🎶 أغنيتنا • راح أسجل روحي باسمك ❤️</b>
+        <p>اخترتيها بذوقك الحلو، وثبّتتها هون 🎧✨</p>
+        <a class="songLink" href="https://youtube.com" target="_blank" onclick="if(!adm)ping('🎶 Julia فتحت رابط الأغنية')">▶️ اسمعيها وقت تحبي</a>
+      </div>
+
       <div class="meter"><div class="mfill" dir="ltr">Mayar & Julia Match: ∞% — Soulmates ♾️✨</div></div>
       <div class="note">أنتي الطاقة الحلوة اللي بتخلّي يومي كلو يمرّ بابتسامة 🎀</div>
       <button type="button" class="btn" style="background:linear-gradient(45deg,#6e472b,#a67c52);margin-bottom:8px" onclick="why('whyBox1')">✨ اضغطي لتعرفي ليش بميّزك عن الكل.. ومكانك بقلبي غير</button>
@@ -228,7 +252,7 @@ function nxt(){document.getElementById('pop').style.display='none';if(isQ){isQ=f
 var whys=["لأن ضحكتك لحالها بتغيّر مزاجي للأحسن بثواني 🎀","لأنك بتفهميني وقت كون عم فكر بأي شي بدون ما أحكي 🫀","لأن وجودك بحياتي بيعطيني طاقة حلوة وأمان ✨","لأن كل تفصيل صغير معك بصير ذكرى ما بتنتسى ❤️","لأنك بتفرحي من قلبك وبتخلّيني مبسوط معك 🫶🏻","لأنو شوفتك لحالها بتخليني حس إنو قلبي بيرتاح وبيفرح من جديد ❤️"],wi=0;
 function why(id){var b=document.getElementById(id);b.style.display='block';b.innerText='✨ '+whys[wi];wi=(wi+1)%whys.length;}
 var caps=[
-"روقي وابتسمي يا قمري، ما في شي بيستاهل يروح ابتسامتك.. أنا معك دايماً 🫶🏻❤️",
+"يلا بدي أعرف شو مزعّل قمري الحلوة 👀🤣 وما بصير يطوّل زعلك، روّقي وابتسمي ❤️",
 "بعرف انو الضغط والتعب بياخدوا من طاقتك.. و اكيد عم تعملي يلي عليكي و بعرف انك شطورة و بس تحسي انو تعبتي بيومك ارتاحي شوي و كملي وتذكري اني معك وبشجعك بكل خطوة يا شطورتي 🫶🏻✨",
 "وأصلاً أنا دائماً بفكر فيكي بكل وقت ❤️🫶🏻",
 "الله يخليلي ياكي أنتي والضحكة يلي ع وجهك دائماً، يلي هيي أحلى شي عندي ❤️"
@@ -237,7 +261,7 @@ function cap(n){isQ=false;document.getElementById('pMain').innerText=caps[n];doc
 function act(el){if(!el.classList.contains('done')){el.classList.add('done');el.innerHTML+='<br><b>✅ تم التفعيل!</b>';vib(20);}}
 function pinApp(){isQ=false;document.getElementById('pMain').innerText='اضغطي على النقاط الثلاث (⋮) فوق بالمتصفح ➔ واختاري "الإضافة إلى الشاشة الرئيسية" حتى يصير الرابط الخاص الك ع شاشة موبايلك 👑❤️';document.getElementById('pSub').style.display='none';document.getElementById('pBtn').innerText='رجوع ❤️';document.getElementById('pop').style.display='flex';}
 var st=new Date(2025,5,1,0,0,0).getTime();
-setInterval(function(){var df=Date.now()-st;if(df>0){var dd=Math.floor(df/86400000),hh=Math.floor((df%86400000)/3600000),mm=Math.floor((df%3600000)/60000),ss=Math.floor((df%60000)/1000);document.getElementById('strip1').innerText='✨ من 1/6/2025 لليوم: '+dd+' يوم مع بعض ♾️';document.getElementById('d2').innerText=dd;document.getElementById('h2').innerText=hh;document.getElementById('m2').innerText=mm;document.getElementById('s2c').innerText=ss;}},1000);
+setInterval(function(){var df=Date.now()-st;if(df>0){var dd=Math.floor(df/86400000),hh=Math.floor((df%86400000)/3600000),mm=Math.floor((df%3600000)/60000),ss=Math.floor((df%60000)/1000);document.getElementById('d1').innerText=dd;document.getElementById('h1').innerText=hh;document.getElementById('m1').innerText=mm;document.getElementById('s1c').innerText=ss;document.getElementById('d2').innerText=dd;document.getElementById('h2').innerText=hh;document.getElementById('m2').innerText=mm;document.getElementById('s2c').innerText=ss;}},1000);
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
